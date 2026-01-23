@@ -1,0 +1,183 @@
+# ---
+# entity_id: coderabbit-config
+# entity_name: CodeRabbit Configuration
+# entity_type_id: config
+# entity_path: .coderabbit.yaml
+# entity_language: yaml
+# entity_state: active
+# entity_created: 2026-01-22T21:30:00Z
+# entity_actors: [dev, claude, coderabbit]
+# ---
+
+# CodeRabbit Configuration for jadecli
+# https://docs.coderabbit.ai/configuration
+
+# Project language
+language: python
+
+# Review settings
+reviews:
+  # Automatically review on PR creation
+  auto_review: true
+
+  # Review profile (thorough for quality, fast for iteration)
+  profile: thorough
+
+  # Focus areas for review
+  focus_areas:
+    - security           # OWASP, secrets, injection
+    - performance        # N+1 queries, memory leaks
+    - maintainability    # SOLID, complexity
+    - best_practices     # Python idioms, type hints
+    - testing            # Coverage gaps, edge cases
+
+  # Only report issues at or above this severity
+  severity_threshold: low
+
+  # Maximum findings per file (prevents noise)
+  max_findings_per_file: 15
+
+  # Request changes vs comments
+  request_changes_on:
+    - critical
+    - high
+
+# Path patterns
+paths:
+  # Paths to always review
+  include:
+    - "jadecli/**/*.py"
+    - "autopilot/**/*.py"
+    - "tests/**/*.py"
+    - ".claude/**/*.py"
+
+  # Paths to ignore
+  exclude:
+    - "**/node_modules/**"
+    - "**/__pycache__/**"
+    - "**/.venv/**"
+    - "**/venv/**"
+    - "**/dist/**"
+    - "**/build/**"
+    - "**/*.lock"
+    - "**/*.min.js"
+    - "**/migrations/**"
+
+# Integration settings
+integrations:
+  # Claude Code integration
+  claude_code:
+    enabled: true
+    # Allow Claude to auto-fix issues
+    auto_fix: true
+    # Max fix iterations per review
+    max_fix_iterations: 3
+
+  # Conventional commits enforcement
+  conventional_commits:
+    enabled: true
+    types:
+      - feat      # New feature (MINOR)
+      - fix       # Bug fix (PATCH)
+      - docs      # Documentation
+      - style     # Code style (formatting)
+      - refactor  # Code refactoring
+      - perf      # Performance improvement
+      - test      # Tests
+      - build     # Build system
+      - ci        # CI/CD
+      - chore     # Maintenance
+
+  # Semantic versioning
+  semver:
+    enabled: true
+    # Auto-detect version bump from commits
+    auto_detect: true
+
+# Custom rules
+rules:
+  # Enforce type hints on public functions
+  - id: type_hints_public
+    name: Type hints on public functions
+    severity: medium
+    pattern: "^def [a-z][a-z_]*\\([^:]+\\):"
+    exclude_pattern: "^def _"
+    message: "Public functions should have type hints"
+    suggestion: "Add parameter and return type annotations"
+
+  # Check for hardcoded secrets
+  - id: no_hardcoded_secrets
+    name: No hardcoded secrets
+    severity: critical
+    patterns:
+      - "password\\s*=\\s*[\"'][^\"']+[\"']"
+      - "api_key\\s*=\\s*[\"'][^\"']+[\"']"
+      - "secret\\s*=\\s*[\"'][^\"']+[\"']"
+      - "token\\s*=\\s*[\"'][A-Za-z0-9_-]+[\"']"
+    exclude_patterns:
+      - "os\\.environ"
+      - "os\\.getenv"
+      - "\\$\\{"
+    message: "Potential hardcoded secret detected"
+    suggestion: "Use environment variables or a secrets manager"
+
+  # Prevent print statements in production code
+  - id: no_print
+    name: No print statements
+    severity: low
+    pattern: "^\\s*print\\("
+    paths:
+      - "jadecli/**/*.py"
+    exclude_paths:
+      - "**/*_test.py"
+      - "**/test_*.py"
+      - "**/__main__.py"
+    message: "Avoid print() in production code"
+    suggestion: "Use logging module instead"
+
+  # Check for proper error handling
+  - id: bare_except
+    name: No bare except
+    severity: high
+    pattern: "except\\s*:"
+    message: "Bare except catches all exceptions including KeyboardInterrupt"
+    suggestion: "Use 'except Exception:' or specific exception types"
+
+  # Entity frontmatter check
+  - id: entity_frontmatter
+    name: Entity frontmatter
+    severity: low
+    pattern: "^# ---\\n# entity_id:"
+    paths:
+      - "jadecli/**/*.py"
+    invert: true
+    message: "Python files should have entity frontmatter"
+    suggestion: "Add entity metadata header for AST caching"
+
+# Chat commands
+chat:
+  # Enable natural language review requests
+  enabled: true
+
+  # Suggested prompts
+  prompts:
+    - "Review for security issues"
+    - "Check for performance problems"
+    - "What could be refactored?"
+    - "Are there any missing tests?"
+
+# Notifications
+notifications:
+  # Notify on review completion
+  on_review_complete: true
+
+  # Notify on critical findings
+  on_critical_finding: true
+
+# Experimental features
+experimental:
+  # AI-powered fix suggestions
+  ai_fixes: true
+
+  # Learning from accepted fixes
+  learning: true

@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Local Claude Code settings for jadecli project",
+
+  "hooks": {
+    "SessionStart": [
+      {
+        "command": "python",
+        "args": [".claude/hooks/ensure-tools.py"],
+        "description": "Ensure required tools are installed and configured",
+        "timeout": 30000
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": {
+          "tool": "Bash",
+          "command_pattern": "git commit"
+        },
+        "command": "python",
+        "args": [".claude/hooks/pre-commit-diagnostics.py"],
+        "description": "Run diagnostics before git commit",
+        "timeout": 60000
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": {
+          "tool": "TaskUpdate",
+          "status": "completed"
+        },
+        "command": "python",
+        "args": [".claude/hooks/on-task-complete.py"],
+        "description": "Trigger review workflow on task completion",
+        "timeout": 30000
+      }
+    ]
+  },
+
+  "mcpServers": {
+    "context7": {
+      "command": "npx",
+      "args": ["-y", "@upstash/context7-mcp@latest"],
+      "description": "Up-to-date documentation lookup"
+    }
+  },
+
+  "plugins": {
+    "coderabbit": {
+      "enabled": true,
+      "autoReview": true
+    },
+    "taskmaster": {
+      "enabled": true
+    }
+  },
+
+  "build": {
+    "diagnostics": {
+      "blockOnCritical": true,
+      "blockOnHigh": false,
+      "autoFix": true,
+      "maxFixIterations": 3
+    },
+    "preCommit": {
+      "runDiagnostics": true,
+      "runCodeRabbit": false,
+      "validateConventionalCommit": true
+    }
+  },
+
+  "workflows": {
+    "prChain": {
+      "enabled": true,
+      "baseBranch": "main",
+      "autoFix": true,
+      "submitAfterReview": false
+    },
+    "taskCompletion": {
+      "triggerReview": true,
+      "suggestNextSteps": true
+    }
+  }
+}
