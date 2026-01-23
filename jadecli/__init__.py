@@ -54,6 +54,7 @@ from jadecli import cache
 from jadecli import build
 from jadecli import workflows
 from jadecli import plugins
+from jadecli.settings import Settings, get_settings, reload_settings
 
 __all__ = [
     "__version__",
@@ -61,4 +62,7 @@ __all__ = [
     "build",
     "workflows",
     "plugins",
+    "Settings",
+    "get_settings",
+    "reload_settings",
 ]

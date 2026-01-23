@@ -27,6 +27,7 @@ htmlcov/
 # Environment
 .env
 .env.local
+!.env.template
 .venv/
 venv/
 
