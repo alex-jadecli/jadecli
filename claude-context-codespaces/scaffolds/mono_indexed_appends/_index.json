@@ -1,0 +1,31 @@
+{
+  "meta": {
+    "version": "1.0",
+    "created": "2026-01-22",
+    "format": "mono-indexed-append"
+  },
+  "next_id": 4,
+  "entries": [
+    {
+      "id": 1,
+      "slug": "system",
+      "created": "2026-01-22T14:34:00Z",
+      "title": "System Context",
+      "refs": []
+    },
+    {
+      "id": 2,
+      "slug": "config",
+      "created": "2026-01-22T14:36:00Z",
+      "title": "Config Summary",
+      "refs": [1]
+    },
+    {
+      "id": 3,
+      "slug": "dotfiles",
+      "created": "2026-01-22T14:36:00Z",
+      "title": "Dotfiles Summary",
+      "refs": [1, 2]
+    }
+  ]
+}
