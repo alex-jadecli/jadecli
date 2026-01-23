@@ -1,0 +1,61 @@
+# Pre-commit hooks for jadecli
+# Install: pre-commit install
+# Run: pre-commit run --all-files
+
+repos:
+  # Standard hooks
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.5.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-json
+      - id: check-added-large-files
+        args: ['--maxkb=500']
+      - id: check-merge-conflict
+      - id: detect-private-key
+
+  # Ruff for Python linting and formatting
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.3.0
+    hooks:
+      - id: ruff
+        args: [--fix]
+      - id: ruff-format
+
+  # Conventional commits
+  - repo: https://github.com/compilerla/conventional-pre-commit
+    rev: v3.1.0
+    hooks:
+      - id: conventional-pre-commit
+        stages: [commit-msg]
+
+  # Local hooks
+  - repo: local
+    hooks:
+      # Taskmaster index validation (append-only)
+      - id: check-taskmaster-index
+        name: Check taskmaster-index.json (append-only)
+        entry: python scripts/check-taskmaster-index.py
+        language: python
+        files: \.claude/taskmaster-index\.json$
+        pass_filenames: false
+
+      # Frontmatter validation
+      - id: validate-frontmatter
+        name: Validate entity frontmatter
+        entry: python entity_store/validate_frontmatter.py
+        language: python
+        types: [python]
+        pass_filenames: true
+        additional_dependencies: [pydantic>=2.0]
+
+      # Breaking change detection
+      - id: check-breaking-changes
+        name: Check for breaking changes
+        entry: python entity_store/check_breaking_changes.py
+        language: python
+        types: [python]
+        pass_filenames: true
+        additional_dependencies: [pydantic>=2.0]

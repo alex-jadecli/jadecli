@@ -2,6 +2,8 @@
 
 Quick task status, context check, and next action recommendations for developers.
 
+> **Index**: See `.claude/taskmaster-index.json` for all 46 commands + 3 agents with stable aliases (tm1-tm46, tma1-tma3).
+
 ## Instructions
 
 When this command is invoked, perform the following checklist quickly and interactively:
@@ -89,16 +91,32 @@ Generate "next action" recommendations based on:
 
 ### 7. Shell Alias Setup
 
-Suggest to the developer they can add to `~/.zshrc`:
+Generate aliases from the stable index:
 
 ```zsh
-# Task Master shortcuts
-alias tm='claude /dev-claude-task-assist'
-alias tms='claude /taskmaster:project-status'
-alias tml='claude /taskmaster:list-tasks'
-alias tmn='claude /taskmaster:next-task'
-alias tma='claude /taskmaster:add-task'
+# Generate all taskmaster aliases (tm1-tm46, tma1-tma3)
+python scripts/generate-tm-aliases.py >> ~/.zshrc
+
+# Or source from a separate file:
+python scripts/generate-tm-aliases.py > ~/.zshrc.d/taskmaster-aliases.zsh
 ```
+
+**Quick reference aliases (from .claude/taskmaster-index.json):**
+
+| Alias | Command | Description |
+|-------|---------|-------------|
+| `tm` | /dev-claude-task-assist | This dashboard |
+| `tmh` | /taskmaster:help | Help |
+| `tml` | /taskmaster:list-tasks | List tasks |
+| `tmn` | /taskmaster:next-task | Next task |
+| `tms` | /taskmaster:project-status | Status |
+| `tmd` | /taskmaster:to-done | Mark done |
+| `tmw` | /taskmaster:to-in-progress | Mark WIP |
+| `tma` | /taskmaster:add-task | Add task |
+| `tm1`-`tm46` | Indexed commands | See index |
+| `tma1`-`tma3` | Indexed agents | See index |
+
+**Index is append-only** - validated by pre-commit hook to protect aliases.
 
 ## Response Style
 
