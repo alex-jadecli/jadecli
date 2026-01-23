@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "MCP tool loading configuration for context optimization",
+  "mode": "lean",
+  "essential_tools": [
+    "Read",
+    "Write",
+    "Edit",
+    "Bash",
+    "Glob",
+    "Grep",
+    "Task",
+    "TaskList",
+    "TaskUpdate"
+  ],
+  "excluded_tools": [
+    "WebSearch",
+    "WebFetch",
+    "NotebookEdit"
+  ],
+  "context_budget": 10000,
+  "notes": {
+    "full": "Load all tools - maximum capability, highest context usage",
+    "lean": "Load essential tools only - ~50% context reduction",
+    "minimal": "Bare minimum (Read, Write, Bash) - ~80% context reduction"
+  }
+}
