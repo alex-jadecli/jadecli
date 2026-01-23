@@ -1,0 +1,66 @@
+# JADE-IDE Research Progress Log
+================================================================================
+Session: claude/research-vscode-fork-1hrvL
+Started: 2026-01-23T00:00:00Z
+================================================================================
+
+## Research Objectives
+
+### Primary Goals
+1. Evaluate VSCode fork viability (Cursor, Kiro, Gemini Code patterns)
+2. Design jade-cli architecture (Claude Code compatible, standalone capable)
+3. Define Ubuntu 26.04 development environment specifications
+4. Establish .claude dotfiles hierarchy for enterprise + individual use
+
+### Hardware Context
+- **VRAM:** 11GB (GPU passthrough for Ollama/CUDA)
+- **RAM:** 128GB (sufficient for large context models)
+- **CPU:** 24 threads (parallel build/test capability)
+- **Host:** Windows 10 + WSL2 Ubuntu 26.04
+
+### Dotfiles Hierarchy Model
+```
+Layer 1: ~/.claude/                          # Engineer personal
+Layer 2: ~/<org>/<repo>/.claude/             # Project-specific
+Layer 3: org-config (IT managed)             # Enterprise policies
+Layer 4: shared-dotfiles (GitHub org)        # Reusable templates
+```
+
+================================================================================
+## Research Progress
+================================================================================
+
+---
+## [00:00:01] Agent: research-init
+**Status:** COMPLETED
+**Timestamp:** 2026-01-23T00:00:00Z
+
+### Initial Web Research Findings
+
+#### Agent Client Protocol (ACP)
+- **Source:** Google + Zed Industries collaboration
+- **Purpose:** Open standard for AI agents to integrate with any IDE
+- **Architecture:** JSON-RPC over stdio, reuses MCP specs
+- **Supported:** Zed, JetBrains, Neovim, Emacs, Claude (via adapter)
+- **Key Insight:** Designed for portable agents - not locked to one IDE
+
+#### Cursor IDE (VSCode Fork)
+- **Developer:** Anysphere Inc.
+- **Architecture:** Full VS Code fork with AI-first principles
+- **Key Tech:** RAG-based codebase indexing, 272k token context
+- **Challenge:** Microsoft extensions stopped working (2025 licensing)
+- **Why Fork:** Extension API too constrained for deep AI integration
+
+#### Kiro IDE (AWS VSCode Fork)
+- **Developer:** Amazon Web Services
+- **Architecture:** Code OSS fork, powered by Anthropic Claude
+- **Key Innovation:** Spec-driven development (requirements → stories → tasks)
+- **Agent Hooks:** Event-driven agents triggered by file/commit changes
+- **Pricing:** $20/month (preview)
+
+### Implications for jade-ide
+1. **ACP Support Essential:** Must implement ACP for agent portability
+2. **Fork vs Extension:** Deep AI integration requires fork, not extension
+3. **Spec-Driven Potential:** Consider Kiro's spec approach for enterprise
+4. **RAG Architecture:** Cursor's codebase indexing pattern is proven
+
