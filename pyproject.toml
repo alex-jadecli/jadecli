@@ -1,25 +1,14 @@
-# ---
-# entity_id: jadecli-pyproject
-# entity_name: JadeCLI Project Configuration
-# entity_type_id: config
-# entity_path: pyproject.toml
-# entity_language: toml
-# entity_state: active
-# entity_created: 2026-01-22T22:00:00Z
-# entity_actors: [dev, claude]
-# ---
-
 [project]
-name = "jadecli"
+name = "jadeflow"
 version = "0.1.0"
-description = "Modern development toolkit with AI-first workflows for jade-ide and jade-cli"
+description = "JadeFlow — AI-Native Workflow Orchestration Engine"
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.12"
 authors = [
-    { name = "JadeCLI Team", email = "team@jadecli.dev" }
+    { name = "JadeFlow Team", email = "team@jadeflow.dev" }
 ]
-keywords = ["cli", "ai", "development", "tdd", "coderabbit", "claude"]
+keywords = ["workflow", "orchestration", "dag", "pipeline", "ai", "cli"]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Environment :: Console",
@@ -29,15 +18,17 @@ classifiers = [
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Topic :: Software Development :: Build Tools",
-    "Topic :: Software Development :: Quality Assurance",
+    "Topic :: Software Development :: Libraries :: Application Frameworks",
+    "Topic :: System :: Systems Administration",
 ]
 
 dependencies = [
+    "typer>=0.9",
+    "rich>=13.0",
+    "sqlalchemy>=2.0",
     "pydantic>=2.0",
     "pydantic-settings>=2.0",
     "httpx>=0.27",
-    "rich>=13.0",
-    "click>=8.0",
     "python-dotenv>=1.0",
 ]
 
@@ -55,16 +46,16 @@ docs = [
     "mkdocs-material>=9.0",
 ]
 all = [
-    "jadecli[dev,docs]",
+    "jadeflow[dev,docs]",
 ]
 
 [project.scripts]
-jadecli = "jadecli.cli:main"
-jade = "jadecli.cli:main"
+jade = "jade.cli.app:main"
+jadeflow = "jade.cli.app:main"
 
 [project.urls]
 Homepage = "https://github.com/jadecli/jadecli"
-Documentation = "https://jadecli.dev/docs"
+Documentation = "https://jadeflow.dev/docs"
 Repository = "https://github.com/jadecli/jadecli"
 Issues = "https://github.com/jadecli/jadecli/issues"
 
@@ -73,7 +64,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
-packages = ["jadecli", "autopilot"]
+packages = ["jade", "jadecli", "autopilot"]
 
 [dependency-groups]
 dev = [
@@ -88,7 +79,7 @@ dev = [
 [tool.ruff]
 target-version = "py312"
 line-length = 100
-src = ["jadecli", "autopilot", "tests"]
+src = ["jade", "jadecli", "autopilot", "tests"]
 
 [tool.ruff.lint]
 select = [
@@ -113,6 +104,7 @@ ignore = [
 [tool.ruff.lint.per-file-ignores]
 "tests/**/*.py" = ["S101", "T20"]
 "**/__init__.py" = ["F401"]
+"examples/**/*.py" = ["T20"]
 
 [tool.ruff.format]
 quote-style = "double"
@@ -145,7 +137,7 @@ markers = [
 addopts = "-v --tb=short"
 
 [tool.coverage.run]
-source = ["jadecli", "autopilot"]
+source = ["jade", "jadecli", "autopilot"]
 branch = true
 omit = ["*/__pycache__/*", "*/tests/*"]
 

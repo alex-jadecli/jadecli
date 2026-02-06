@@ -1,0 +1,1 @@
+"""Run command — re-exported from app.py for discoverability."""
